@@ -184,22 +184,24 @@ async function executeTrade(opp) {
   console.log(`   Expected profit: $${opp.potentialProfit.toFixed(2)} (${opp.profitPercent.toFixed(2)}%)`);
   
   try {
-    // Place YES order
+    // Place YES order (FOK = Fill-Or-Kill for true arbitrage)
     const yesOrder = await clobClient.createOrder({
       tokenID: opp.conditionId,
       price: opp.yesPrice,
       side: 'BUY',
-      size: opp.size
+      size: opp.size,
+      orderType: 'FOK'  // All-or-nothing execution
     });
     
     console.log(`✅ YES order placed: ${yesOrder.orderID}`);
     
-    // Place NO order
+    // Place NO order (FOK = Fill-Or-Kill for true arbitrage)
     const noOrder = await clobClient.createOrder({
       tokenID: opp.conditionId,
       price: opp.noPrice,
       side: 'BUY',
-      size: opp.size
+      size: opp.size,
+      orderType: 'FOK'  // All-or-nothing execution
     });
     
     console.log(`✅ NO order placed: ${noOrder.orderID}`);
